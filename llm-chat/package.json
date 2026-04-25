@@ -2,7 +2,7 @@
   "name": "llm-chat",
   "version": "1.0.0",
   "description": "Desktop LLM Chat App with Ollama, SQLite, and RAG",
-  "main": "dist-electron/main.js",
+  "main": "out/main/main.js",
   "scripts": {
     "dev": "electron-vite dev",
     "build": "electron-vite build",
@@ -70,8 +70,7 @@
       }
     ],
     "files": [
-      "dist/**/*",
-      "dist-electron/**/*"
+      "out/**/*"
     ]
   }
 }
