@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body, #root {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    background-color: #0d0d0d;
+    color: #e8e8e8;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #444;
+  }
+
+  ::selection {
+    background: rgba(124, 58, 237, 0.4);
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-3 py-1.5 rounded-md text-sm font-medium transition-all duration-150 cursor-pointer select-none disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent text-white hover:bg-accent-light active:bg-accent-dark;
+  }
+
+  .btn-ghost {
+    @apply btn text-text-muted hover:text-text hover:bg-surface-2 active:bg-surface-3;
+  }
+
+  .btn-danger {
+    @apply btn text-error hover:bg-error hover:text-white;
+  }
+
+  .input {
+    @apply w-full bg-surface-2 border border-border rounded-md px-3 py-2 text-sm text-text placeholder-text-dim focus:outline-none focus:border-accent transition-colors;
+  }
+
+  .textarea {
+    @apply input resize-none min-h-[80px];
+  }
+
+  .panel {
+    @apply bg-surface border-r border-border flex flex-col overflow-hidden;
+  }
+
+  .sidebar-item {
+    @apply flex items-center gap-2 px-3 py-2 rounded-md cursor-pointer text-text-muted hover:text-text hover:bg-surface-2 transition-all duration-100 text-sm;
+  }
+
+  .sidebar-item-active {
+    @apply sidebar-item text-text bg-surface-2 border border-border;
+  }
+}
+
+/* Markdown content styles */
+.markdown-content {
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.markdown-content p { @apply mb-3 last:mb-0; }
+.markdown-content h1 { @apply text-xl font-bold mb-4 mt-6 text-text; }
+.markdown-content h2 { @apply text-lg font-bold mb-3 mt-5 text-text; }
+.markdown-content h3 { @apply text-base font-semibold mb-2 mt-4 text-text; }
+.markdown-content ul { @apply list-disc pl-5 mb-3 space-y-1; }
+.markdown-content ol { @apply list-decimal pl-5 mb-3 space-y-1; }
+.markdown-content li { @apply text-text; }
+.markdown-content blockquote { @apply border-l-2 border-accent pl-4 italic text-text-muted my-3; }
+.markdown-content hr { @apply border-border my-4; }
+.markdown-content a { @apply text-accent-light underline hover:text-accent; }
+.markdown-content strong { @apply font-semibold text-text; }
+.markdown-content em { @apply italic; }
+
+.markdown-content code:not(pre code) {
+  @apply font-mono text-xs bg-surface-3 text-accent-light px-1.5 py-0.5 rounded;
+}
+
+.markdown-content pre {
+  @apply bg-[#111] border border-border rounded-lg p-4 my-3 overflow-x-auto;
+}
+
+.markdown-content pre code {
+  @apply font-mono text-xs text-text bg-transparent p-0;
+}
+
+.markdown-content table {
+  @apply w-full border-collapse mb-3 text-sm;
+}
+
+.markdown-content th {
+  @apply bg-surface-2 border border-border px-3 py-2 text-left font-semibold text-text;
+}
+
+.markdown-content td {
+  @apply border border-border px-3 py-2 text-text;
+}
+
+/* Streaming cursor */
+.cursor-blink::after {
+  content: '▋';
+  @apply text-accent-light animate-blink ml-0.5;
+}
+
+/* Highlight.js theme override */
+.hljs {
+  background: transparent !important;
+  padding: 0 !important;
+}
